@@ -5162,7 +5162,7 @@ function addBulkToCart(L, quiet){
   if(L.price==null || !isFinite(Number(L.price))){ say('That card has no price yet.'); return false; }
   const have=STATE.cart.filter(x=>x.id===L.key).length;
   if(have>=Number(L.qty||0)){ say(have ? 'You already have all the copies in stock in your cart.' : 'Sold out.'); return false; }
-  if(cartAtCap(L.name,L.number,'',L)){ say(perHint(L.name,L.number,L)); return false; }
+  if(cartAtCap(L.name,L.number,'',L)){ say(perHintLong(L.name,L.number,L)); return false; }
   STATE.cart.push({id:String(L.key), name:String(L.name||'Card'), tier:'Card', price:Number(L.price),
     number:String(L.number||''), image:stockImg(L.image), bulk:true, set:String(L.set||''),
     cond:[L.variant&&L.variant!=='normal'?(L.vlabel||L.variant):'', L.condition?condShort(L.condition):''].filter(Boolean).join(' · ')});
@@ -5354,13 +5354,15 @@ function cartCap(name,number,c){
   return its.length&&its.every(x=>fmCardModern(x.key||x.id,x.set))?PER_CARD_MODERN:PER_CARD_MAX;
 }
 function perHint(name,number,c){ return 'max '+cartCap(name,number,c)+' per person 🐾'; }
+// v14.2.8 the toast when it's full: names the card and says its other prints in the cart count too
+function perHintLong(name,number,c){ return 'max '+cartCap(name,number,c)+' of '+name+(number?' #'+String(number).split('/')[0]:'')+' per person: you have '+cartSameCard(name,number)+' in your cart (every print counts) 🐾'; }
 function cartAtCap(name,number,tier,c){ return !/^(bundle|deck)$/.test(String(tier||'').toLowerCase()) && cartSameCard(name,number)>=cartCap(name,number,c); }
 function addToCart(id){
   const c = STATE.inventory.find(x=>x.id===id); if(!c) return false;
   if(!faceList(c).length) return false;   // v13.28: no photo, not for sale (hidden from buyers anyway)
   const inCart = STATE.cart.filter(x=>x.id===id).length;
   if(inCart>=c.qty) return false;
-  if(cartAtCap(c.name,c.number,c.tier,c)){ ptToast(perHint(c.name,c.number,c)); return false; }
+  if(cartAtCap(c.name,c.number,c.tier,c)){ ptToast(perHintLong(c.name,c.number,c)); return false; }
   STATE.cartErr=null;
   // s31.3: a scanned card (c.bulk) goes in like any card; checkout sends its price (the Worker holds a copy)
   STATE.cart.push(c.bulk?{id:c.id,name:c.name,tier:'Card',price:c.price,number:c.number||'',image:c.image||'',bulk:true,set:c.set||'',cond:[c.variance||'',condShort(c.condition)].filter(Boolean).join(' · ')}
