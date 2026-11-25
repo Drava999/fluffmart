@@ -2643,6 +2643,10 @@ const ONE_LIST = !!STOCK_API;
    retry (thumbRetry). Any other URL is passed through unchanged. */
 function imgUrl(u,w){
   if(!u) return u; u=String(u).split('|')[0].split('~')[0].trim();
+  // s36.86.1 (Bryan 25 Nov): our scan photos saved under the stock Worker's old workers.dev address (some networks and
+  // ad-blockers refuse it) load from the shop's own address instead: same Worker, same file. Carts saved before the fix too.
+  { const ow=/^https:\/\/floofmart-stock(-staging)?\.[a-z0-9-]+\.workers\.dev(\/photo\/[A-Za-z0-9._\/-]+(?:\?[A-Za-z0-9=&._-]*)?)$/.exec(u);
+    if(ow && typeof STOCK_API!=="undefined" && STOCK_API && !!ow[1]===!!IS_STAGING) return STOCK_API+ow[2]; }
   if(/^\/photo\/[A-Za-z0-9._\/-]+$/.test(u) && typeof STOCK_API!=="undefined" && STOCK_API) return STOCK_API+u;   // v13.86.1 a pack photo the stock Worker keeps (order lines saved as /photo/packs/…)
   const m=/^https:\/\/(drive\.google\.com\/(thumbnail|open|uc|file)|lh3\.googleusercontent\.com\/d\/)/.test(u) && (u.match(/[?&]id=([\w-]{10,})/)||u.match(/\/d\/([\w-]{10,})/));
   return m ? 'https://lh3.googleusercontent.com/d/'+m[1]+'=w'+w : u;
