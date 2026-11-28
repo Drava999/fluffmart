@@ -10,7 +10,7 @@
 <script defer src="qrcode.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ── pull-to-refresh ── */
 /* pull-to-refresh: just a lone Wooloo, no ring, no background */
@@ -60,7 +60,7 @@ body{
 }
   #app{overflow-x:clip}
 h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
-.brand{font-family:'Fraunces',serif;font-weight:600;margin:0;letter-spacing:-.01em}
+.brand{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;margin:0;letter-spacing:-.01em}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px}
 .hidden{display:none!important}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -563,7 +563,7 @@ html{scroll-behavior:smooth}
   background:rgba(255,255,255,.92);color:var(--fawn-deep);font-size:15px;display:flex;align-items:center;
   justify-content:center;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .doc-hd{padding:18px 18px 15px;background:linear-gradient(160deg,var(--ruff),#fbeef6);border-radius:18px 18px 0 0}
-.doc-brand{font-family:'Fraunces',serif;font-size:15px;color:var(--fawn-deep);letter-spacing:.4px}
+.doc-brand{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;color:var(--fawn-deep);letter-spacing:.4px}
 .doc-brandsub{font-size:10px;color:var(--hint);margin-top:0}
 .doc-oid{font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;margin-top:12px;letter-spacing:-.02em;
   padding-right:120px}
@@ -663,6 +663,14 @@ html{scroll-behavior:smooth}
 .binder-page.flip-in-l{animation:pageInL .26s ease-out;transform-origin:right center}
 
 /* ── wishlist ── */
+/* s36.87 ♡ the saved cards in the Wishlist sheet */
+.mws-row{gap:10px}
+.mws-pic{width:40px;height:56px;object-fit:cover;border-radius:5px;flex:none}
+.mws-tag{font-weight:800;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--ruff,#f3e9ef)}
+.mws-tag.in{background:#e3f3e8;color:#1f6b3a}.mws-tag.drop{background:#fdecf1;color:#9c2d4a}
+.mws-add{width:auto;min-width:56px;padding:0 12px;height:36px;margin:0}
+.mws-sw{display:flex;align-items:center;gap:10px;font-weight:700;margin:16px 4px 0}
+.mws-sw input{width:20px;height:20px}
 .wtabs{display:flex;gap:8px;margin-bottom:10px}
 .wtab{flex:1;padding:9px;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:700;color:var(--hint)}
 .wtab.on{background:var(--fawn);border-color:var(--fawn);color:#fff}
@@ -1365,7 +1373,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
   color:var(--fawn-deep);margin-bottom:4px;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis}
 .pcard .nm{font-size:13px;min-height:34px;margin-bottom:1px}
-.price{font-family:'Fraunces',Georgia,serif;font-size:19px;font-weight:700;
+.price{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:19px;font-weight:700;
   letter-spacing:0;font-variant-numeric:tabular-nums}
 .was{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:11px;
   -webkit-text-fill-color:var(--hint);color:var(--hint)}
@@ -1380,7 +1388,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .oc-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .oc-cap{font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
   color:rgba(255,255,255,.6)}
-.oc-id{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;
+.oc-id{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:20px;font-weight:700;
   letter-spacing:.5px;margin-top:2px;overflow-wrap:anywhere}
 .ocard.dead .oc-id{text-decoration:line-through}
 .oc-badge{font-size:10.5px;font-weight:700;padding:5px 11px;border-radius:20px;
@@ -1405,7 +1413,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .oc-foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.16);
   font-size:12px;color:rgba(255,255,255,.7)}
-.oc-tot{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700;
+.oc-tot{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:20px;font-weight:700;
   color:#fff;flex-shrink:0;font-variant-numeric:tabular-nums}
 .oc-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .oc-b{flex:1;min-width:104px;padding:10px;border-radius:11px;font-family:inherit;
@@ -1468,7 +1476,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .pyrow .fg-lbl{color:var(--hint)}
 .pyrow-one .fg-lbl{display:none}
 .bxcard{cursor:pointer}
-.bx-t{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:700}
+.bx-t{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:20px;font-weight:700}
 .bx-sub{font-size:11.5px;color:rgba(255,255,255,.65);margin-top:1px}
 .bxcard .fg-lbl{color:rgba(255,255,255,.85)}
 .bx-link{text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}
@@ -1527,7 +1535,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .htag.ref{background:#f3e9f6;color:#8a5aa0}
 .htag.can{background:#f2eef0;color:var(--hint)}
 .bsheet .bs-hd{padding:22px 18px 14px;text-align:center;border-bottom:1px dashed rgba(178,92,147,.3)}
-.bs-t{font-family:'Fraunces',Georgia,serif;font-size:21px;font-weight:700;color:var(--fawn-deep)}
+.bs-t{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:21px;font-weight:700;color:var(--fawn-deep)}
 .bs-s{font-size:11.5px;color:var(--hint);margin-top:2px}
 .bs-pill{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;background:var(--ruff);color:var(--fawn-deep)}
 .bs-steps{margin:6px 6px 0}
@@ -1615,10 +1623,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 /* ── receipt-style invoice ─────────────────────────────────────────────── */
 .rcpt-hd{padding:20px 18px 17px;text-align:center;
   border-bottom:1px dashed rgba(178,92,147,.3);border-radius:18px 18px 0 0}
-.rcpt-brand{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:700;
+.rcpt-brand{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;font-weight:700;
   color:var(--fawn-deep);letter-spacing:1.2px}
 .rcpt-sub{font-size:10.5px;color:var(--hint);margin-top:2px}
-.rcpt-id{font-family:'Fraunces',Georgia,serif;font-size:25px;font-weight:700;
+.rcpt-id{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:25px;font-weight:700;
   margin-top:14px;letter-spacing:1px;overflow-wrap:anywhere}
 .rcpt-meta{font-size:11px;color:var(--hint);margin-top:3px}
 .rcpt-stamp{display:inline-block;margin-top:11px;font-size:10.5px;font-weight:800;
@@ -1635,7 +1643,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .rmid{flex:1;min-width:0}
 .rnm{font-size:13px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
 .rsub{font-size:10.5px;color:var(--hint);font-weight:600;margin-top:2px}
-.ramt{font-family:'Fraunces',Georgia,serif;font-size:15px;font-weight:700;
+.ramt{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;font-weight:700;
   flex-shrink:0;font-variant-numeric:tabular-nums}
 .rline-void{opacity:.55}
 .rline-void .rnm,.rline-void .ramt{text-decoration:line-through}
@@ -1646,7 +1654,7 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .rcpt-grand{display:flex;align-items:baseline;justify-content:space-between;
   margin-top:11px;padding-top:11px;border-top:2px solid var(--text);
   font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.rcpt-grand span:last-child{font-family:'Fraunces',Georgia,serif;font-size:25px;
+.rcpt-grand span:last-child{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:25px;
   font-weight:700;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
 .rcpt-ft{text-align:center;font-size:10.5px;color:var(--hint);line-height:1.7;margin-top:18px}
 :root[data-theme="dark"] .rcpt-hd{border-bottom-color:rgba(240,185,207,.25)}
@@ -1655,9 +1663,9 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}
 /* ── parcel statement ──────────────────────────────────────────────────── */
 .stblock{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:11px}
 .st-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.st-id{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.st-id{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .st-meta{font-size:11px;color:var(--hint);margin-top:2px}
-.st-amt{font-family:'Fraunces',Georgia,serif;font-size:16px;font-weight:700;
+.st-amt{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-size:16px;font-weight:700;
   flex-shrink:0;font-variant-numeric:tabular-nums}
 .st-thumbs{display:flex;gap:5px;margin:10px 0 4px;flex-wrap:wrap}
 .st-th{width:28px;height:38px;border-radius:4px;background:#fff;border:1px solid var(--line);
@@ -1716,7 +1724,7 @@ body.pc.pc-wide .pc-brand{justify-content:flex-start;padding:4px 12px 16px}
 body.pc .pc-brand img{width:32px;height:32px;border-radius:9px;object-fit:cover;flex:0 0 32px}
 body.pc .pc-brand .pb-x{display:none}
 body.pc.pc-wide .pc-brand .pb-x{display:block}
-body.pc .pc-brand .pb-t{font-family:'Fraunces',serif;font-weight:600;font-size:15.5px;
+body.pc .pc-brand .pb-t{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;font-size:15.5px;
   color:var(--fawn-deep);line-height:1.15;letter-spacing:-.01em}
 body.pc .pc-brand .sub{font-size:10.5px;color:var(--hint);font-weight:700;line-height:1.3;margin-top:2px}
 .pc-brand,.pc-fsbtn{display:none}
@@ -1996,19 +2004,24 @@ img.img-ph{object-fit:contain;background:#f6eee9}
 .ct-ph.ct-bph:has(img){background:linear-gradient(160deg,var(--ruff),var(--card))}
 .ct-fan-n{position:absolute;right:6px;bottom:6px;z-index:9;background:rgba(40,25,20,.78);color:#fff;font-weight:800;font-size:12px;line-height:1;padding:5px 7px;border-radius:999px}
 .ct-flip{position:absolute;right:6px;bottom:6px;z-index:8;background:rgba(40,25,20,.6);color:#fff;font-size:10px;font-weight:700;line-height:1;padding:4px 7px;border-radius:999px;pointer-events:none}
-.ct-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:3px;margin-bottom:-2px;min-width:0}
+.ct-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:2px;min-width:0}
 .ct-pr{display:flex;align-items:baseline;gap:5px;min-width:0;flex-wrap:wrap}
-.ct-money{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:19px;line-height:1.1;color:var(--fawn-deep);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-.ct-was{font-size:11.5px;color:var(--hint);font-weight:600;white-space:nowrap}
-.ct-mkt{font-size:11.5px;color:var(--hint);font-weight:600;white-space:nowrap}
+.ct-money{font-family:'Fredoka','Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;font-size:21px;line-height:1.1;color:var(--fawn-deep);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.ct-was{font-size:12px;color:var(--hint);font-weight:600;white-space:nowrap}
+.ct-mkt{font-size:12px;color:var(--hint);font-weight:600;white-space:nowrap}
 .ct .ct-add{flex:none;margin-left:auto;width:38px;height:38px;border-radius:12px;font-size:21px;line-height:1;position:relative;padding:0}
 .ct .ct-add:after{content:"";position:absolute;inset:-4px;border-radius:inherit}
 .ct .ct-add:focus-visible{outline:3px solid var(--fawn-deep);outline-offset:2px}
-.ct-nm{font-weight:700;font-size:13.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-width:0;min-height:2.5em}
+.ct-pic+.ct-nm,.ct-wish+.ct-nm{margin-top:5px}
+.ct-nm{font-weight:800;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;min-width:0;min-height:2.5em}
 .ct-nm a{color:inherit;text-decoration:none}
 .ct-sub{color:var(--hint);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ct-tags{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0}
-.ct-pill{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ct-pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-family:inherit;line-height:1}
+button.ct-pill{border:0;margin:0;cursor:pointer;position:relative}
+button.ct-pill:after{content:"";position:absolute;inset:-6px -2px}
+button.ct-pill:focus-visible{outline:2.5px solid var(--fawn-deep);outline-offset:1px}
+.ct-p-c{background:transparent;border:1px solid var(--line);color:var(--text)}
 .ct-p-jp{background:var(--ct-jp-bg);color:var(--ct-jp)}
 .ct-p-r{background:var(--ruff);color:var(--text);cursor:help}
 .ct-p-v{background:transparent;border:1px solid var(--line);color:var(--hint)}
@@ -2024,7 +2037,7 @@ img.img-ph{object-fit:contain;background:#f6eee9}
 .ctr .ct-right{display:grid;justify-items:end;gap:4px}
 .ctr .ct-money{font-size:16px}
 .ctr .ct-add{width:36px;height:36px;font-size:19px}
-.ctr .ct-pill{height:18px;font-size:10.5px;padding:0 6px}
+.ctr .ct-pill{height:20px;font-size:12px;padding:0 6px}
 .ctr .ct-low,.ctr .ct-out{font-size:11.5px}
 .ctr .ct-fan-n{right:3px;bottom:3px;font-size:10px;padding:3px 5px}
 .ctr .ct-flip{display:none}
@@ -2035,6 +2048,17 @@ img.img-ph{object-fit:contain;background:#f6eee9}
 .ct-swb[aria-pressed="true"]{background:var(--ruff);color:var(--fawn-deep)}
 .ct-swb:focus-visible{outline:3px solid var(--fawn-deep);outline-offset:1px}
 @media (prefers-reduced-motion:no-preference){.ct .ct-add{transition:transform .12s}.ct .ct-add:active{transform:scale(.92)}}
+/* s36.87 ♡ the wishlist heart: top right of the picture on a tile, beside + on a list row; filled berry when saved */
+.ct>.ct-wish{position:absolute;top:6px;right:6px;z-index:9}
+.ct-wish{width:34px;height:34px;border-radius:50%;border:0;padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;
+  background:rgba(255,255,255,.88);color:var(--berry,#c2405e);box-shadow:0 1px 4px rgba(40,25,20,.25)}
+.ct-wish:after{content:"";position:absolute;inset:-5px;border-radius:50%}
+.ct-wish[aria-pressed="true"] path{fill:currentColor}
+.ct-wish:focus-visible{outline:3px solid var(--fawn-deep);outline-offset:2px}
+.ctr .ct-wish{position:relative;width:32px;height:32px;box-shadow:none;background:transparent;border:1px solid var(--line)}
+.ctr .ct-right:has(.ct-wish){grid-template-columns:auto auto;align-items:center}
+.ctr .ct-right:has(.ct-wish)>.ct-pr{grid-column:1/-1}
+@media (prefers-reduced-motion:no-preference){.ct-wish{transition:transform .12s}.ct-wish:active{transform:scale(.88)}}
 /* CARD-TILE-CSS-END */
 /* ✨ s36.17 card shines in the Telegram shop too (Bryan 15 Nov: "why is the holo sheen not live on phone"): the same four
    looks as the website's tiles (stock/site.html "s36.7 a shine per rarity", gentler since s36.13), chosen by the shared
@@ -2555,6 +2579,7 @@ html.fmdlg-on,html.fmdlg-on body{overflow:hidden}
 <div class="scrim" id="wishScrim" onclick="closeWishlist()"></div><div class="sheet" id="wishSheet">
   <div class="sh-hd"><h2>🔔 My wishlist</h2><button class="rm" aria-label="Close" onclick="closeWishlist()">✕</button></div>
   <div class="body" style="padding-bottom:20px">
+    <div id="wishSaved"></div>
     <p class="note" style="text-align:left;margin:0 0 12px">Watch a Pokémon or a set and we'll DM you the moment matching cards are back in stock.</p>
     <div class="wish-add">
       <div class="wtabs">
@@ -2567,6 +2592,7 @@ html.fmdlg-on,html.fmdlg-on body{overflow:hidden}
     </div>
     <div class="section-t" style="margin:18px 4px 8px">You're watching</div>
     <div id="wishList"></div>
+    <div id="wishAlerts"></div>
   </div>
 </div>
 <div class="scrim" id="guideScrim" onclick="closeGuide()"></div>
@@ -3430,11 +3456,12 @@ function nameNoLang(v) { return String(v == null ? '' : v).replace(/\s*[(\[](jp|
      flip (a back to flip to), over (the page's own overlays, already escaped), href (card page link) or
      attrs (e.g. an onclick), cls, addAttrs (the + button's data-/on- attributes), soldOut, actions (html that
      replaces the + button, e.g. the set checklist's version buttons).
-   Rules (the same everywhere): the picture fills the tile at 63:88, no frame; then price + "+", the name
-   (English first, 2 lines), set · number, and tags: JP only for Japanese cards (EN is the default, no tag),
-   the rarity as its short code (full name in the title), the version only when it isn't the usual one
-   (never Standard/Normal/Holo), the condition only when it isn't NM-LP (LP, MP, HP, DMG, a grade), and
-   "only N left" when 1–3 remain. Every string goes through esc(). */
+   Rules (the same everywhere; s38.65 stage A order): the picture fills the tile at 63:88, no frame; then the
+   name (bold, English first, 2 lines), set · number (small), the price (big, plum) with "+", and tags: JP only
+   for Japanese cards (EN is the default, no tag), the rarity as its short code (a tap shows "UR · Ultra Rare";
+   the full name also in the title), the version only when it isn't the usual one (never Standard/Normal/Holo),
+   the condition ALWAYS on a single (NM, LP, MP, HP, DMG, or a grade), and "only N left" (1–3) only on decks,
+   packs and bundles, never on a single. Every string goes through esc(). */
 const CT_VIEW_KEY = 'fm_card_view';
 let CT_VIEW_MEM = '';   // the choice for this visit when the browser keeps nothing (private window)
 function ctViewGet() { let v = CT_VIEW_MEM; try { v = String(localStorage.getItem(CT_VIEW_KEY) || v); } catch (e) { /* blocked: this visit only */ } return v.replace(/"/g, '') === 'list' ? 'list' : 'grid'; }
@@ -3465,6 +3492,9 @@ function ctCond(c, grade) {
   if (/^(dmg|damaged|poor)/.test(k)) return 'DMG';
   return String(c).trim();
 }
+/* s38.65 the condition chip every single shows: the shop's NM-LP (blank, NM, binder…) reads "NM"; a grade wins */
+function ctCondChip(c, grade) { return ctCond(c, grade) || 'NM'; }
+const CT_COND_FULL = { NM: 'Near Mint', LP: 'Lightly Played', MP: 'Moderately Played', HP: 'Heavily Played', DMG: 'Damaged' };
 function ctSub(t) {
   if (t.bundle && t.deck) return t.n ? t.n + '-card deck' : 'Deck';   // v13.89 🃏 a deck bundle
   if (t.bundle) return t.n ? t.n + ' cards' : 'Bundle';
@@ -3483,15 +3513,18 @@ function ctTags(t) {
   if (t.deck) p.push('<span class="ct-pill ct-p-v" title="A ready-to-play deck">Deck</span>');
   if (!t.bundle) {
     const r = rarAbbr(t.rarity, t.number), rf = rarFull(t.rarity) || (r === 'TG' ? 'Trainer Gallery' : r === 'GG' ? 'Galarian Gallery' : '') || r;
-    if (r) p.push('<span class="ct-pill ct-p-r" title="' + esc(rf) + '" aria-label="' + esc(rf) + '">' + esc(r) + '</span>');
+    if (r && rf && rf !== r) p.push('<button type="button" class="ct-pill ct-p-r" data-ctrar aria-expanded="false" title="' + esc(rf) + '" aria-label="' + esc('Rarity: ' + rf) + '">' + esc(r) + '<span class="ct-rf" hidden>\u00a0· ' + esc(rf) + '</span></button>');
+    else if (r) p.push('<span class="ct-pill ct-p-r" title="' + esc(rf) + '" aria-label="' + esc(rf) + '">' + esc(r) + '</span>');
     const v = ctVer(t.version);
     if (v) p.push('<span class="ct-pill ct-p-v">' + esc(v) + '</span>');
-    const c = ctCond(t.cond, t.grade);
-    if (c) p.push('<span class="ct-pill ct-p-v" title="' + esc(c === 'LP' ? 'Lightly Played' : c === 'MP' ? 'Moderately Played' : c === 'HP' ? 'Heavily Played' : c === 'DMG' ? 'Damaged' : c) + '">' + esc(c) + '</span>');
+    if (!t.pack && !t.cond0) {
+      const c = ctCondChip(t.cond, t.grade);
+      p.push('<span class="ct-pill ct-p-c" title="' + esc(CT_COND_FULL[c] || c) + '">' + esc(c) + '</span>');
+    }
   }
   const q = parseInt(t.qty, 10) || 0;
   if (t.out) p.push('<span class="ct-out">' + esc(t.out) + '</span>');
-  else if (q >= 1 && q <= 3) p.push('<span class="ct-low">only ' + q + ' left</span>');
+  else if (q >= 1 && q <= 3 && (t.bundle || t.pack || t.deck)) p.push('<span class="ct-low">only ' + q + ' left</span>');
   return p.length ? '<div class="ct-tags">' + p.join('') + '</div>' : '';
 }
 /* A bundle's picture: its cards' own fronts, up to 4, overlapped so together they fill the card frame; ×N when it holds more. */
@@ -3516,19 +3549,37 @@ function ctParts(t) {
     add: t.actions != null ? '' : '<button type="button" class="add ct-add"' + (t.addAttrs || '') + (t.soldOut ? ' disabled' : '') + ' aria-label="' + esc('Add ' + name + ' to cart') + '" title="Add to cart">+</button>'
   };
 }
+/* s36.87 ♡ the wishlist heart: drawn when the page gives t.wishAttrs (its own data- / on- attributes), never on a bundle
+   or a pack; t.wished = saved (aria-pressed; the page flips it in place). */
+const CT_HEART = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.6-9.2C.9 7.9 3 4.5 6.4 4.5c2.1 0 3.9 1.2 5.6 3.4 1.7-2.2 3.5-3.4 5.6-3.4 3.4 0 5.5 3.4 4 6.8-2.1 4.6-9.6 9.2-9.6 9.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+function ctHeart(t) {
+  if (t.wishAttrs == null || t.bundle || t.pack) return '';
+  const on = !!t.wished;
+  return '<button type="button" class="ct-wish"' + t.wishAttrs + ' aria-pressed="' + on + '" aria-label="' + esc('Save ' + String(t.name || 'this card') + ' to your wishlist') + '" title="' + (on ? 'Saved to your wishlist' : 'Save to your wishlist') + '">' + CT_HEART + '</button>';
+}
 /* Grid tile (Option B2). */
 function ctTile(t) {
   const p = ctParts(t);
-  return '<article class="ct' + (t.cls ? ' ' + t.cls : '') + '"' + (t.attrs || '') + '>' + p.pic +
-    '<div class="ct-row"><span class="ct-pr">' + p.money + '</span>' + p.add + '</div>' + p.nm + p.sub + ctTags(t) + (t.actions || '') + '</article>';
+  return '<article class="ct' + (t.cls ? ' ' + t.cls : '') + '"' + (t.attrs || '') + '>' + p.pic + ctHeart(t) + p.nm + p.sub +
+    (p.money || p.add ? '<div class="ct-row"><span class="ct-pr">' + p.money + '</span>' + p.add + '</div>' : '') + ctTags(t) + (t.actions || '') + '</article>';
 }
 /* List row (Option D): a small picture, then name / set · number / tags, then price and + on the right. */
 function ctRow(t) {
   const p = ctParts(t);
   return '<article class="ct ctr' + (t.cls ? ' ' + t.cls : '') + '"' + (t.attrs || '') + '>' + p.pic +
-    '<div class="ct-txt">' + p.nm + p.sub + ctTags(t) + (t.actions || '') + '</div><div class="ct-right"><span class="ct-pr">' + p.money + '</span>' + p.add + '</div></article>';
+    '<div class="ct-txt">' + p.nm + p.sub + ctTags(t) + (t.actions || '') + '</div><div class="ct-right"><span class="ct-pr">' + p.money + '</span>' + ctHeart(t) + p.add + '</div></article>';
 }
 function ctCard(t, view) { return view === 'list' ? ctRow(t) : ctTile(t); }
+/* s38.65 a tap on a rarity code spells it out ("UR · Ultra Rare"); a second tap (or a tap elsewhere) folds it again */
+function ctRarTap(e) {
+  const b = e.target && e.target.closest ? e.target.closest('[data-ctrar]') : null;
+  document.querySelectorAll('[data-ctrar][aria-expanded="true"]').forEach(x => { if (x !== b) { x.setAttribute('aria-expanded', 'false'); const f = x.querySelector('.ct-rf'); if (f) f.hidden = true; } });
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const on = b.getAttribute('aria-expanded') !== 'true', f = b.querySelector('.ct-rf');
+  b.setAttribute('aria-expanded', String(on)); if (f) f.hidden = !on;
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', ctRarTap);
 /* The Grid | List switch (the page listens for clicks on [data-ctview]). */
 function ctSwitch(view) {
   const b = (v, l, svg) => '<button type="button" class="ct-swb" data-ctview="' + v + '" aria-pressed="' + (view === v) + '" aria-label="' + l + '" title="' + l + '">' + svg + '</button>';
@@ -3898,7 +3949,7 @@ function pokeFact(){ return POKE_FACTS[Math.floor(Math.random()*POKE_FACTS.lengt
    The help topics, byte-identical in stock/site.html (the Help pop-up) and index.html (Help & support);
    test_help.js checks. Plain text only: each page escapes it when it draws it. Every number comes from f =
    what the page already knows (postage, small-box postage + its line, free-postage line, box days, notice hours, pay time, card limit); a
-   number the page doesn't have is left out, never guessed. Voice: short, lowercase, one emoji. */
+   number the page doesn't have is left out, never guessed. Voice: short, sentence case (s38.65), one emoji. */
 function fmHelpNum(v) { return v !== null && v !== undefined && v !== '' && isFinite(Number(v)) ? Number(v) : null; }
 function fmHelpMoney(f, n) { const v = Math.round(Number(n) * 100) / 100; return (f.cur || 'S$') + (v % 1 ? v.toFixed(2) : String(v)); }
 function fmHelpMins(n) { n = Math.round(Number(n)); if (n % 60 === 0 && n >= 60) return n === 60 ? '1 hour' : (n / 60) + ' hours'; return n + ' minute' + (n === 1 ? '' : 's'); }
@@ -3914,7 +3965,7 @@ function fmHelp(f) {
   const small = fmHelpNum(f.small), under = fmHelpNum(f.smallUnder), tier = fee > 0 && small > 0 && under > 0 && small !== fee && (free > under || !(free > 0));
   const post = fee === null ? 'one postage for your whole box' : tier ? 'postage is ' + fmHelpMoney(f, small) + ' for a box under ' + fmHelpMoney(f, under) + ', ' + fmHelpMoney(f, fee) + ' from ' + fmHelpMoney(f, under)
     : fee > 0 ? 'postage is ' + fmHelpMoney(f, fee) + ' for your whole box' : 'postage is free';
-  return [
+  return fmHelpSc([
     { k: 'buy', ic: '🛒', t: 'How to buy', kw: 'order checkout cart add shop buy sign in limit how',
       lines: ['find a card, add it to your cart and check out.', 'pay by PayNow, send your screenshot, and we pack it 📦'],
       more: ['placing an order holds your cards for you.'].concat(per ? ['up to ' + per + (perM ? ' (' + perM + ' for Scarlet & Violet and Mega Evolution cards)' : '') + ' of the same card' + (perDays ? ' every ' + perDays + ' days' : '') + ', so everyone gets a turn.'] : []) },
@@ -3944,8 +3995,11 @@ function fmHelp(f) {
     { k: 'contact', ic: '💬', t: 'Contact us', kw: 'message telegram chat support help question contact socials channel reply',
       lines: ['message us on Telegram, we reply there 💛', 'new cards, drops and auctions go up on our channel.'],
       more: ['about an order? tell us the order number and which cards.'] }
-  ];
+  ]);
 }
+/* s38.65 sentence case (Bryan: no lowercase sentence starts): each line and every sentence in it starts with a capital */
+function fmHelpCap(l) { return String(l).replace(/^([^A-Za-z]*)([a-z])/, (m, a, c) => a + c.toUpperCase()).replace(/([.?!]\s+)([a-z])/g, (m, a, c) => a + c.toUpperCase()); }
+function fmHelpSc(list) { return list.map(s => Object.assign({}, s, { lines: s.lines.map(fmHelpCap), more: s.more.map(fmHelpCap) })); }
 function fmHelpText(s) { return [s.t, s.kw].concat(s.lines, s.more).join(' ').toLowerCase(); }
 /* HELP-END */
 /* s33.41 (Bryan, 12 Oct): Help & support used to be only the message form + refund policies. Now the
@@ -4583,6 +4637,7 @@ function groupCard(it){
 function withGroups(inv){ return (inv||[]).filter(c=>!c.bulk).concat(ONE_LIST?GROUPS.list:[]); }
 async function loadGroups(force){
   if(!ONE_LIST) return;
+  try{ mwsSync(); }catch(e){ /* no wishlist here */ }   // s36.87 ♡ the saved keys for the hearts
   if(GROUPS.busy) return GROUPS.busy;
   if(!force && GROUPS.at && Date.now()-GROUPS.at<60000) return;
   GROUPS.busy=(async()=>{
@@ -4682,7 +4737,8 @@ function appCardT(c){
     pic:pic, bundle:bdl, deck:bdl&&(/^deck$/i.test(String(c.tier||''))||!!c.deck), n:bdl?(/^deck$/i.test(String(c.tier||''))||c.deck?0:faces.length):0, flip:!!backOf(c), over:over, soldOut:soldOut,
     cls:sh==='rev'?'holo rev':sh?'holo sh-'+sh:'',   // s36.17 ✨ the website's shines (shared ctShine rule)
     attrs:' data-id="'+esc(c.id)+'" onclick="openCardView(\''+esc(c.id)+'\')"'+(sh?appShineDelay(c.id):''),
-    addAttrs:' onclick="event.stopPropagation();addToCart(\''+esc(c.id)+'\')"'};
+    addAttrs:' onclick="event.stopPropagation();addToCart(\''+esc(c.id)+'\')"',
+    wishAttrs:(!bdl&&typeof mwsOn==='function'&&mwsOn())?' data-wish="'+esc(mwsKey(c.id))+'" onclick="event.stopPropagation();wishTap(this)"':null, wished:!bdl&&typeof mwsOn==='function'&&mwsOn()&&MWS.keys.has(mwsKey(c.id))};   // s36.87 ♡
 }
 document.addEventListener('click',function(e){
   const b=e.target&&e.target.closest&&e.target.closest('[data-ctview]'); if(!b) return;
@@ -7223,7 +7279,7 @@ async function buildHaulCanvas(h, opt){
   }
   x.textBaseline = 'alphabetic'; x.textAlign = 'left';
   x.fillStyle = T.title;
-  x.font = "600 48px Fraunces, Georgia, serif";
+  x.font = "600 48px Fredoka, sans-serif";
   x.fillText('FloofMart TCG', 164, opt.date ? 94 : 112);
   if(opt.date){
     x.fillStyle = T.sub;
@@ -7788,9 +7844,68 @@ function openBinderCard(idx){
   document.getElementById('cardView').classList.add('show');
 }
 
+/* ============ s36.87 ♡ WISHLIST (the website's own list: stock Worker /api/wish, signed in with this app's initData) ============
+   ♡ on the shop's tiles (the shared CARD-TILE block), the saved cards + watches + alerts in the Wishlist sheet (Me ›
+   My wishlist). With no stock Worker (STOCK_API '') or outside Telegram the old sheet works as before. */
+const MWS={keys:new Set(), at:0, busy:null, data:null};
+function mwsInit(){ return (tg && tg.initData) || ''; }
+function mwsOn(){ return !!(STOCK_API && mwsInit()); }
+function mwsKey(id){ id=String(id||''); return /^(BK|SG):/.test(id)?'L:'+id.slice(3):/^L:/.test(id)?id:'L:'+id; }
+function mwsApi(act, extra){
+  return stockReq('/api/wish',{method:'POST', headers:{'Content-Type':'application/json','X-Init-Data':mwsInit()}, body:JSON.stringify(Object.assign({act:act}, extra||{}))});
+}
+function mwsPaint(){
+  document.querySelectorAll('[data-wish]').forEach(b=>{ const on=MWS.keys.has(b.getAttribute('data-wish')); b.setAttribute('aria-pressed',String(on)); b.title=on?'Saved to your wishlist':'Save to your wishlist'; });
+  const sub=document.getElementById('p-wish-sub'); if(sub&&mwsOn()) sub.textContent=MWS.keys.size?MWS.keys.size+' saved · we tell you when they land':'Save cards with ♡ and get told when they land';
+}
+async function mwsSync(force){
+  if(!mwsOn()) return;
+  if(!force&&MWS.at&&Date.now()-MWS.at<120000) return;
+  if(MWS.busy) return MWS.busy;
+  MWS.busy=mwsApi('mine',{lite:true}).then(j=>{ MWS.busy=null; if(j&&j.ok){ MWS.keys=new Set((j.keys||[]).map(String)); MWS.at=Date.now(); mwsPaint(); } });
+  return MWS.busy;
+}
+async function wishTap(btn){
+  const k=btn.getAttribute('data-wish'); if(!k||!mwsOn()) return;
+  const had=MWS.keys.has(k), c=STATE.inventory.find(x=>mwsKey(x.id)===k);
+  if(had) MWS.keys.delete(k); else MWS.keys.add(k);
+  mwsPaint();
+  if(tg&&tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+  const j=await mwsApi(had?'unsave':'save',{key:k,label:c?nameNoLang(c.name):''});
+  if(!j||!j.ok){ if(had) MWS.keys.add(k); else MWS.keys.delete(k); mwsPaint(); ptToast((j&&j.message)?String(j.message).replace(/^🐾\s*/,''):'that didn’t save, please try again'); return; }
+  MWS.data=null;
+  ptToast(had?'removed from your wishlist':'♡ saved '+(c?nameNoLang(c.name):'it')+' to your wishlist');
+}
+function mwsLabel(it){ return !it.in_stock?'<span class="mws-tag out">Out of stock</span>':it.dropped?'<span class="mws-tag drop">Price dropped</span>':'<span class="mws-tag in">In stock</span>'; }
+function mwsRender(){
+  const d=MWS.data||{items:[],watches:[]}, box=document.getElementById('wishSaved'), wl=document.getElementById('wishList'), al=document.getElementById('wishAlerts');
+  if(box) box.innerHTML='<div class="section-t" style="margin:0 4px 8px">♡ Saved cards</div>'+(d.items.length?d.items.map(it=>{
+    const c=STATE.inventory.find(x=>mwsKey(x.id)===it.key), can=!!(it.in_stock&&c&&faceList(c).length);
+    return '<div class="wrow mws-row">'+(it.image?'<img class="mws-pic" src="'+esc(imgUrl(it.image,200))+'" alt="" loading="lazy">':'<span class="wk">🃏</span>')+
+      '<div class="wn">'+esc(it.label)+'<div class="ws">'+mwsLabel(it)+(it.price!=null?' '+esc(priceLabel(it.price)):'')+'</div></div>'+
+      (can?'<button class="cta-alt mws-add" data-mwsadd="'+esc(c.id)+'" onclick="addToCart(this.getAttribute(\'data-mwsadd\'))&&ptToast(\'added to your cart\')">Add</button>':'')+
+      '<button class="rm" aria-label="'+esc('Remove '+it.label)+'" data-mwsrm="'+esc(it.key)+'" onclick="mwsRemove(this.getAttribute(\'data-mwsrm\'))">✕</button></div>';
+  }).join(''):'<p class="note" style="text-align:left;margin:0 4px 12px">nothing saved yet. tap the ♡ on any card in the shop 🐾</p>');
+  if(wl) wl.innerHTML=d.watches.length?d.watches.map(w=>'<div class="wrow"><span class="wk">'+(w.kind==='set'?'📚':'⭐')+'</span><div class="wn">'+esc(w.label)+'<div class="ws">'+esc(w.n?w.n+' in stock now':'none in stock right now')+'</div></div>'+
+      '<button class="rm" aria-label="'+esc('Stop watching '+w.label)+'" data-mwsrm="'+esc(w.key)+'" onclick="mwsRemove(this.getAttribute(\'data-mwsrm\'))">✕</button></div>').join('')
+    :'<div class="empty" style="padding:18px"><div class="e-ic">🔔</div><p>Not watching anything yet.<br>Add a Pokémon or set above 🐾</p></div>';
+  if(al) al.innerHTML='<label class="mws-sw"><input type="checkbox" id="mwsAlerts"'+(d.alerts?' checked':'')+' onchange="mwsAlerts(this)"> Message me on Telegram when they land</label><p class="note" style="text-align:left;margin:4px 4px 0">at most one message a day, never at night.</p>';
+}
+async function mwsLoad(){ const j=await mwsApi('mine'); if(j&&j.ok){ MWS.data=j; MWS.keys=new Set((j.items||[]).map(x=>x.key)); MWS.at=Date.now(); mwsPaint(); } mwsRender(); }
+async function mwsRemove(k){ const j=await mwsApi(/^[NS]:/.test(k)?'unwatch':'unsave',{key:k}); if(!j||!j.ok){ ptToast('that didn’t change, please try again'); return; } MWS.keys.delete(k); mwsPaint(); mwsLoad(); }
+async function mwsAlerts(el){ const on=!!el.checked, j=await mwsApi('alerts',{on:on}); if(!j||!j.ok){ el.checked=!on; ptToast('that didn’t change, please try again'); } }
+async function openWishlist(){
+  if(mwsOn()){
+    document.getElementById('wishScrim').classList.add('show');
+    document.getElementById('wishSheet').classList.add('show');
+    document.getElementById('wishInput').value=''; document.getElementById('wishSug').innerHTML='';
+    mwsRender(); return mwsLoad();
+  }
+  return openWishlistOld();
+}
 /* ============ WISHLIST ============ */
 let WISH={kind:'name',suggestions:{name:[],set:[]}};
-async function openWishlist(){
+async function openWishlistOld(){
   document.getElementById('wishScrim').classList.add('show');
   document.getElementById('wishSheet').classList.add('show');
   document.getElementById('wishInput').value='';
@@ -7816,12 +7931,18 @@ function wishSuggest(v){
   const pool=WISH.suggestions[WISH.kind]||[];
   const matches=(q?pool.filter(x=>x.toLowerCase().includes(q)):pool).slice(0,8);
   document.getElementById('wishSug').innerHTML=matches.map(m=>
-    `<button class="wsug" onclick="pickWish(${JSON.stringify(m).replace(/"/g,'&quot;')})">${m}</button>`).join('');
+    `<button class="wsug" data-wsug="${esc(m)}" onclick="pickWish(this.getAttribute('data-wsug'))">${esc(m)}</button>`).join('');
 }
 function pickWish(v){ document.getElementById('wishInput').value=v; document.getElementById('wishSug').innerHTML=''; }
 async function addWish(){
   const val=document.getElementById('wishInput').value.trim();
   if(!val){ fmTell('Type a Pokémon or set name first.'); return; }
+  if(mwsOn()){   // s36.87 ♡ a watch on the website's wishlist
+    const j=await mwsApi('watch',{kind:WISH.kind,target:val,label:val});
+    if(!j||!j.ok){ fmTell((j&&j.message)||'Couldn\'t add that, try again.'); return; }
+    document.getElementById('wishInput').value=''; document.getElementById('wishSug').innerHTML='';
+    ptToast(j.already?'you’re already watching that':'🔔 watching '+(j.label||val)); return mwsLoad();
+  }
   const r=await api('wishlistAdd',{kind:WISH.kind,target:val,label:val});
   if(r.ok){
     document.getElementById('wishInput').value=''; document.getElementById('wishSug').innerHTML='';
