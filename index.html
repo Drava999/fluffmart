@@ -708,6 +708,7 @@ html{scroll-behavior:smooth}
 .parcel-save{background:#e2f5ec;color:#1c7a52;font-size:12px;font-weight:700;border-radius:10px;padding:7px 10px;margin-bottom:6px}
 .parcel-hint{font-size:11.5px;color:var(--hint);margin-bottom:10px}
 .parcel .cta{margin-top:2px}
+.at-cta{margin-top:8px;background:var(--card)!important;color:var(--text)!important;border:1.5px solid var(--line);box-shadow:none!important}   /* v14.5 🎒 an admin's Take these for myself */
 .parcel-explain{background:var(--card);border:1px solid var(--line);border-radius:14px;
   padding:12px 14px;margin-bottom:12px;font-size:12.5px;line-height:1.55;color:var(--text)}
 .parcel-explain b{color:var(--fawn-deep)}
@@ -5569,6 +5570,7 @@ function renderCart(){
     <div class="tot"><span>Total</span><span>$${total.toFixed(2)}</span></div>
     ${cartShipHint(subtotal)?`<p class="bp-note cart-ship" id="cartShipHint">${esc(cartShipHint(subtotal))}</p>`:''}
     <button class="cta" ${STATE.placing?'disabled':''} onclick="guard(this,checkout)">${STATE.placing?'Placing your order…':'Place order · $'+total.toFixed(2)}</button>
+${STATE.isAdmin?`<button class="cta at-cta" id="atBtn" ${STATE.placing?'disabled':''} onclick="guard(this,adminTake)">🎒 Take these for myself (admin)</button><p class="bp-note">free, nothing to pay · recorded at shop value ($${subtotal.toFixed(2)}) · they go into your own box to collect</p>`:''}
 ${boxPicHtml(cartCardN(),cartPostFee(subtotal),'$')}<p class="bp-note">✨ keep shopping, one postage for all${fsMin?' · free over $'+fsMin.toFixed(0):''} · collecting is free</p>`;
 }
 /* s35.85: the cancel shows at once, then the orders are read again until the server shows it (a few tries); a lost
@@ -5687,6 +5689,26 @@ async function dmCheckOrders(){
   if(DMA.canDm===true) return;
   if(DMA.canDm===null){ if(tgAllowsWrite()){ DMA.canDm=true; return; } let st=null; try{ st=await api('dmStatus',{}); }catch(e){ st=null; } if(st&&st.ok&&typeof st.canDm==='boolean') DMA.canDm=st.canDm; }
   paintDmRow();
+}
+/* v14.5 🎒 ADMIN TAKE (Bryan 29 Nov): an admin takes the cart for themselves, free and recorded. The button shows only when
+   the overview says isAdmin; submitOrder_ checks isAdmin_ again on the server (a faked request is refused, nothing held). */
+async function adminTake(){
+  if(STATE.placing||!STATE.cart.length) return;
+  const n=cartCardN(), val=STATE.cart.reduce((s,c)=>s+c.price,0);
+  if(!(await fmAsk({title:'🎒 Take these for yourself?',msg:n+' card'+(n===1?'':'s')+' · shop value $'+val.toFixed(2)+'. Free: nothing to pay, nothing goes to Sales. They come off sale now and wait in your own box to collect.',ok:'Take them',cancel:'Not now'}))) return;
+  STATE.placing=true; renderCart();
+  const snap=STATE.cart.slice(), sig=JSON.stringify(snap.map(c=>c.id));
+  if(!STATE.atRetry||STATE.atRetry.c!==sig) STATE.atRetry={c:sig,id:'T'+Date.now().toString(36)+Math.random().toString(36).slice(2,10)};
+  let r=null;
+  try{ r=await api('submitOrder',{cart:snap.map(c=>c.bulk?{id:c.id,price:c.price}:{id:c.id}),note:(STATE.note||'').trim(),adminTake:true,takeToken:STATE.atRetry.id}); }catch(e){ r=null; }
+  STATE.placing=false;
+  if(r&&r.ok&&r.adminTake){
+    STATE.atRetry=null; STATE.cart=[]; STATE.note=''; updateCartDot(); closeCart(); ORDERS_CACHE=null;
+    fmTell('🎒 Taken: '+(r.cards||n)+' card'+((r.cards||n)===1?'':'s')+' · shop value $'+Number(r.value||0).toFixed(2)+' · '+r.orderId+'. They wait in your own box ('+(r.parcelId||'')+') to pick up.');
+    loadOverview(); loadStore(); return;
+  }
+  renderCart();
+  fmTell((r&&r.message)||(r?'That didn’t go through ('+(r.error||'error')+'). Nothing was taken.':'We lost the connection. Check Orders in a moment: if it isn’t there, nothing was taken.'));
 }
 async function checkout(){
   /* ONE order in flight at a time, tracked on STATE — not on the button.
