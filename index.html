@@ -5426,7 +5426,7 @@ function fsNoLimit(){ return FS_NOLIM.on===true && !(FS_NOLIM.until && !(Date.pa
 async function loadFlashLimit(){
   if(!STOCK_API || Date.now()-FS_NOLIM.at<60000) return;
   FS_NOLIM.at=Date.now();
-  const j=await stockGet('/api/flash');
+  const j=await stockGet('/api/flash?b='+Math.floor(Date.now()/30000));   // s36.105 never a 4-hour-old browser copy
   const was=fsNoLimit();
   FS_NOLIM.on=!!(j && j.ok && j.on && j.no_limit===true); FS_NOLIM.until=FS_NOLIM.on?String(j.until||''):'';
   if(was!==fsNoLimit()){ try{ renderStore(); }catch(e){} }
