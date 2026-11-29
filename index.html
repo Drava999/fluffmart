@@ -4620,6 +4620,7 @@ async function loadStore(){
   renderStore(); renderActiveChips();
   loadGroups();
   loadPacks();
+  loadFlashLimit();   // s36.90.2 ⚡
 }
 /* ---------- s31.3 ONE LIST: the scanned cards in the same shop list ----------
    One card per version + condition (the stock Worker's listing), shaped like a Sheet card:
@@ -5416,7 +5417,20 @@ function cartCap(name,number,c){
 function perHint(name,number,c){ return 'max '+cartCap(name,number,c)+' per person 🐾'; }
 // v14.2.8 the toast when it's full: names the card and says its other prints in the cart count too
 function perHintLong(name,number,c){ return 'max '+cartCap(name,number,c)+' of '+name+(number?' #'+String(number).split('/')[0]:'')+' per person: you have '+cartSameCard(name,number)+' in your cart (every print counts) 🐾'; }
-function cartAtCap(name,number,tier,c){ return !/^(bundle|deck)$/.test(String(tier||'').toLowerCase()) && cartSameCard(name,number)>=cartCap(name,number,c); }
+/* s36.90.2 ⚡ (Bryan 28 Nov: "remove all limits on cards bought … with the sale temporarily"): while the stock Worker's
+   GET /api/flash says no_limit (a live flash sale with the box ticked) the cart takes any number of copies; the bot
+   checks the same at checkout (perCardLimitHit_). Read once per store load, at most once a minute; any failure = limit on. */
+var FS_NOLIM={on:false, until:'', at:0};
+function fsNoLimit(){ return FS_NOLIM.on===true && !(FS_NOLIM.until && !(Date.parse(FS_NOLIM.until)>Date.now())); }
+async function loadFlashLimit(){
+  if(!STOCK_API || Date.now()-FS_NOLIM.at<60000) return;
+  FS_NOLIM.at=Date.now();
+  const j=await stockGet('/api/flash');
+  const was=fsNoLimit();
+  FS_NOLIM.on=!!(j && j.ok && j.on && j.no_limit===true); FS_NOLIM.until=FS_NOLIM.on?String(j.until||''):'';
+  if(was!==fsNoLimit()){ try{ renderStore(); }catch(e){} }
+}
+function cartAtCap(name,number,tier,c){ if(fsNoLimit()) return false; return !/^(bundle|deck)$/.test(String(tier||'').toLowerCase()) && cartSameCard(name,number)>=cartCap(name,number,c); }
 function addToCart(id){
   const c = STATE.inventory.find(x=>x.id===id); if(!c) return false;
   if(!faceList(c).length) return false;   // v13.28: no photo, not for sale (hidden from buyers anyway)
