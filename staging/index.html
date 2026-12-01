@@ -1,6 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+/* v14.13 (Bryan 1 Dec: the website IS the Telegram shop): opened inside Telegram (an old "Open shop" button, the bot's
+   menu button or a saved link), this page hands over to the website, keeping Telegram's sign-in (the #tgWebApp… part)
+   and the address's own asks (?pay=<order>). Outside Telegram (and in tests) nothing happens; ?stay=1 keeps this page. */
+(function () {
+/* STG-CONFIG-BEGIN:web (written by node tools/stg-config.js from staging.config.json: edit THAT file, then run the tool) */
+var STG_WEB = 'https://staging.floofmarttcg.com';
+/* STG-CONFIG-END:web */
+  try {
+    var h = location.hash || '', inTg = /tgWebApp(Data|Version|Platform)=/.test(h) || /tgWebApp(Data|Version|Platform)=/.test(location.search) || !!window.TelegramWebviewProxy;
+    if (!inTg || /[?&]stay=1\b/.test(location.search)) return;
+    var stg = /\/staging\//.test(location.pathname) || /[?&]env=staging\b/.test(location.search);
+    var q = new URLSearchParams(location.search); q.delete('v'); q.delete('env');
+    var qs = q.toString();
+    location.replace((stg ? STG_WEB + '/' : 'https://floofmarttcg.com/') + (qs ? '?' + qs : '') + h);
+  } catch (e) { /* this page as before */ }
+})();
+</script>
 <meta charset="UTF-8">
 <link rel="preconnect" href="https://fluffmart-api.shrimaniac.workers.dev">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
